@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Cupcake Bakeshop – Brooklyn &amp; SoHo since 2005</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F3EA; --ink:#000; --pink:#F7B0C5; --pink-soft:#F7D1D7; --card:#FFFDF8; --muted:#5A5148; --tag-bg:#000; --tag-ink:#fff;
+  --head:"Libre Baskerville",Baskerville,"Times New Roman",Times,serif;
+  --text:"Libre Baskerville",Baskerville,"Times New Roman",Times,serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root{color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 var(--text);padding-bottom:84px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;margin:0;line-height:1.05}
+/* sticky header */
+header{position:sticky;top:0;z-index:10;background:var(--pink);color:#000;padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.25rem 1.5rem;flex-wrap:wrap;min-height:58px;padding-top:.35rem;padding-bottom:.35rem}
+.logo{font:800 1.2rem/1.1 var(--head);text-transform:uppercase;color:#000}
+nav{display:flex;gap:.1rem 1.4rem;flex-wrap:wrap;font:500 1rem/1.2 var(--head);text-transform:uppercase}
+nav a{color:#fff;padding:.35rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{text-decoration:none;border-bottom-color:#fff}
+/* hero */
+.hero{max-width:none;padding:0;background:#fff}
+.rot{position:relative;margin:0 auto;width:100%;max-width:974px;aspect-ratio:974/528;background:#fff;overflow:hidden}
+.rot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s ease}
+.rot img.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:.5rem;display:flex;justify-content:center;gap:.5rem;z-index:2}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #000;background:#fff;padding:0;cursor:pointer}
+.dots button[aria-current="true"]{background:#000}
+.hero h1{font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);letter-spacing:-.01em;max-width:11ch}
+.hero h1 span{background:var(--pink);color:#000;padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{max-width:34rem;margin:1.5rem 0 2rem;font-size:1.15rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;font:700 .9rem/1 var(--head);text-transform:uppercase;letter-spacing:.06em;padding:1rem 1.5rem;background:#000;color:#F8F3EA}
+.btn.pink{background:var(--pink);color:#000}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:hover{text-decoration:none;opacity:.85}
+.strip{background:#000;color:#F8F3EA;font:700 .8rem/1.4 var(--head);text-transform:uppercase;letter-spacing:.12em}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1.5rem;padding-top:.9rem;padding-bottom:.9rem}
+/* sections */
+section{padding:4.5rem 0 0}
+h2{font-weight:800;font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:1.25rem}
+.lead{max-width:40rem}
+/* locations */
+.locs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem}
+#visit .wrap{max-width:1240px}
+#visit .loc{padding:1rem}
+#visit .loc address{font-size:.85rem;overflow-wrap:anywhere}
+#visit .loc .hrs{font-size:.78rem}
+#visit .loc .links{flex-wrap:wrap;gap:.3rem .8rem;font-size:.75rem}
+@media(max-width:1040px){.locs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.loc{border:2px solid var(--ink);padding:1.4rem;display:flex;flex-direction:column;gap:.25rem;background:var(--card)}
+.loc h3{font-size:1.05rem}
+.loc address{font-style:normal;font-size:.95rem}
+.loc .hrs{font-size:.88rem;color:var(--muted);line-height:1.55;margin:.3rem 0}
+.status{display:inline-flex;align-items:center;gap:.4rem;font:700 .7rem/1 var(--head);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.4rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#777}
+.open .dot{background:#1B9C55}.closed .dot{background:#D6455D}
+.loc .links{margin-top:auto;padding-top:.7rem;display:flex;gap:1rem;font:700 .8rem/1 var(--head);text-transform:uppercase}
+.loc .links a{text-decoration:underline;text-underline-offset:3px}
+/* footer */
+footer{margin-top:5rem;background:var(--pink);color:#000;padding:2.5rem 0 1.5rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem 3rem}
+footer .name{font:800 1.1rem/1.2 var(--head);text-transform:uppercase;margin:0 0 .5rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:.3rem 1.25rem;flex-wrap:wrap;font-size:.95rem}
+footer ul a{text-decoration:underline;text-underline-offset:3px}
+.credit{margin:2rem 0 0;font-size:.75rem}
+.credit a{text-decoration:underline}
+.float{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;justify-content:center;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:9}
+.float a,.float button{pointer-events:auto;border:0;cursor:pointer;background:#F7B0C5;color:#000;font:700 .95rem/1 var(--head);padding:1rem 1.8rem;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.float a:hover,.float button:hover{text-decoration:none;background:#F59DB8}
+.pick{display:flex;gap:.5rem;pointer-events:auto}
+.pick[hidden]{display:none}
+/* white text on colored (pink/black) backgrounds; dark text stays only on cream/white */
+header,header a,.logo,nav a,.btn,.btn.pink,.strip,.fact,.fact.alt,.card,.card:first-child,.big.shop,footer,footer a,.float a,.float button,.tab[aria-selected="true"]{color:#fff}
+.fact.alt,.card{background:var(--pink)}
+header,.fact,.card,.big.shop,footer,.float a,.float button{text-shadow:0 1px 2px rgba(0,0,0,.22)}
+.btn{text-shadow:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rot img{transition:none}}
+h1{letter-spacing:-.02em}
+nav{font-size:.95rem;font-weight:500}
+.btn,.tab,.float a,.loc .links,.desc summary,.desc dt{font-size:.85rem;font-weight:700}
+.status,.tag,.strip,.panel .note,.cats,.more{font-size:.8rem;font-weight:700}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2rem}
+.social a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff}
+.social a:hover{text-decoration:none;background:#F59DB8}
+/* floating, centered store cards */
+main{min-height:calc(100vh - 84px);display:flex;align-items:center;justify-content:center}
+#visit{width:100%;padding:3rem 0}
+.locs{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:1.5rem}
+#visit .loc{flex:0 1 220px;text-align:center;align-items:center;border:0;border-radius:16px;padding:1.4rem 1.2rem;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08)}
+#visit .loc .links{justify-content:center}
+/* smaller cards on mobile: two per row */
+@media(max-width:600px){
+  .wrap{padding:0 .75rem}
+  #visit{padding:1.5rem 0}
+  .locs{gap:.75rem}
+  #visit .loc{flex:0 1 calc(50% - .375rem);min-width:0;padding:.85rem .6rem;border-radius:12px;gap:.15rem}
+  #visit .loc h3{font-size:.85rem}
+  #visit .loc address{font-size:.72rem;line-height:1.4}
+  #visit .loc .hrs{font-size:.66rem;line-height:1.4;margin:.2rem 0}
+  #visit .loc .status{font-size:.58rem;margin-bottom:.25rem}
+  #visit .loc .links{flex-direction:column;align-items:center;gap:.35rem;font-size:.66rem;padding-top:.4rem}
+  .social{gap:.75rem;margin-top:1.5rem}
+  .social a{width:44px;height:44px}
+  .social svg{width:20px;height:20px}
+}
+</style>
+</head>
+<body>
+<main id="top">
+
+  <section id="visit"><div class="wrap">
+    <div class="locs" id="locs"></div>
+    <nav class="social" aria-label="Social media">
+      <a href="https://www.facebook.com/littlecupcakebakeshop" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+      <a href="https://instagram.com/littlecupcakebakeshop" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg></a>
+      <a href="https://twitter.com/LittleCupcakeny" aria-label="Twitter" title="Twitter"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+      <a href="https://www.tiktok.com/@littlecupcakebakeshop" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    </nav>
+  </div></section>
+</main>
+
+<div class="float"><div class="pick" id="pick" hidden><a href="https://order.online/business/little-cupcake-bakeshop-11374348">DoorDash</a><a href="https://www.ubereats.com/search?q=Little%20Cupcake%20Bakeshop">Uber Eats</a></div><button type="button" id="ordbtn" aria-expanded="false" aria-controls="pick">Order Pickup &amp; Delivery</button></div>
+
+<script>
+(function(){
+  /* ---- locations with live open/closed (New York time) ---- */
+  var all=function(o,c){return [[o,c],[o,c],[o,c],[o,c],[o,c],[o,c],[o,c]]};
+  var L=[
+    {n:"SoHo",a:["30 Prince Street","New York, NY 10012"],p:"212-941-9100",h:all(8,23),s:["Mon – Sun 8AM – 11PM"]},
+    {n:"Bay Ridge",a:["9102 Third Avenue","Brooklyn, NY 11209"],p:"718-680-4465",h:[[8,22],[7,22],[7,22],[7,22],[7,22],[7,22],[8,23]],s:["Mon – Thurs 7AM – 10PM","Fri 7AM – 10PM","Sat 8AM – 11PM","Sun 8AM – 10PM"]},
+    {n:"Vanderbilt Avenue",a:["598 Vanderbilt Avenue","Brooklyn, NY 11238"],p:"718-783-0770",h:all(8,23),s:["Mon – Sun 8AM – 11PM"]},
+    {n:"Flushing Avenue",a:["995 Flushing Avenue","Brooklyn, NY 11206"],p:"718-381-3706",h:[[9,21],[8,21],[8,21],[8,21],[8,21],[8,21],[9,21]],s:["Mon – Fri 8AM – 9PM","Sat 9AM – 9PM","Sun 9AM – 9PM"]},
+    {n:"Bleecker Street",a:["270 Bleecker Street","New York, NY 10014"],p:"212-243-9900",h:[[8,23.5],[8,23],[8,23],[8,23],[8,23.5],[8,23.5],[8,23.5]],s:["Mon – Wed 8AM – 11PM","Thu – Sun 8AM – 11:30PM"]}
+  ];
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  var g=function(t){return parts.filter(function(x){return x.type===t})[0].value};
+  var day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+  var hr=(parseInt(g("hour"),10)%24)+parseInt(g("minute"),10)/60;
+  document.getElementById("locs").innerHTML=L.map(function(l){
+    var h=l.h&&l.h[day],open=h&&hr>=h[0]&&hr<h[1];
+    return '<article class="loc">'+(l.h?'<span class="status '+(open?"open":"closed")+'"><span class="dot"></span>'+(open?"Open now":"Closed now")+'</span>':'')+'<h3>'+l.n+'</h3><address>'+l.a.join("<br>")+'</address>'+(l.s?'<p class="hrs">'+l.s.join("<br>")+'</p>':'')+
+      '<div class="links">'+(l.p?'<a href="tel:+1'+l.p.replace(/-/g,"")+'">'+l.p+'</a>':'')+'<a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(l.a.join(", "))+'">Directions</a></div></article>';
+  }).join("");
+
+  var ob=document.getElementById("ordbtn"),pk=document.getElementById("pick");
+  ob.onclick=function(){var o=pk.hidden;pk.hidden=!o;ob.setAttribute("aria-expanded",o?"true":"false")};
+  document.addEventListener("click",function(e){if(!e.target.closest(".float")){pk.hidden=true;ob.setAttribute("aria-expanded","false")}});
+
+})();
+</script>
+</body>
+</html>
